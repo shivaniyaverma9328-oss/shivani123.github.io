@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lucky Product Offer</title>
+
+<style>
+body {
+  background: black;
+  color: white;
+  text-align: center;
+  font-family: Arial;
+}
+
+.container {
+  background: #0d47a1;
+  padding: 20px;
+  border-radius: 15px;
+  margin: 20px;
+}
+
+.btn {
+  padding: 12px 20px;
+  margin: 10px;
+  font-size: 16px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.img {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  margin: 10px;
+  cursor: pointer;
+  border: 3px solid white;
+}
+
+.disabled {
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+</style>
+</head>
+
+<body>
+
+<h2>🎁 Lucky Product Offer</h2>
+
+<div id="select">
+  <button class="btn" onclick="start('saree')">Saree</button>
+  <button class="btn" onclick="start('curtain')">Curtain</button>
+</div>
+
+<div id="game" class="container" style="display:none;">
+  <h3>Select One</h3>
+
+  <img src="https://i.imgur.com/1X6GQKp.png" class="img" onclick="play(this)">
+  <img src="https://i.imgur.com/1X6GQKp.png" class="img" onclick="play(this)">
+  <img src="https://i.imgur.com/1X6GQKp.png" class="img" onclick="play(this)">
+  <img src="https://i.imgur.com/1X6GQKp.png" class="img" onclick="play(this)">
+</div>
+
+<script>
+
+let clicked = false;
+let type = "";
+
+// Saree links
+let sareeLinks = [
+"https://ltl.sh/share/bniwxmaaaa?external_product_id=debyn0&product_name=product&shared_by=MzA0Njg3MjUy",
+"https://ltl.sh/share/bniwxmaaaa?external_product_id=debdxk&product_name=product&shared_by=MzA0Njg3MjUy",
+"https://ltl.sh/share/bniwxmaaaa?external_product_id=cjkdts&product_name=product&shared_by=MzA0Njg3MjUy",
+"https://ltl.sh/share/bniwxmaaaa?external_product_id=c3frei&product_name=product&shared_by=MzA0Njg3MjUy"
+];
+
+// Curtain links
+let curtainLinks = [
+"https://ltl.sh/share/bniwxmaaaa?external_product_id=e1rx72&product_name=product&shared_by=MzA0Njg3MjUy",
+"https://ltl.sh/share/bniwxmaaaa?external_product_id=e3us2f&product_name=product&shared_by=MzA0Njg3MjUy",
+"https://ltl.sh/share/bniwxmaaaa?external_product_id=e45cbk&product_name=product&shared_by=MzA0Njg3MjUy",
+"https://ltl.sh/share/bniwxmaaaa?external_product_id=e5j2sp&product_name=product&shared_by=MzA0Njg3MjUy"
+];
+
+function start(selected) {
+  type = selected;
+  document.getElementById("select").style.display = "none";
+  document.getElementById("game").style.display = "block";
+}
+
+function play(el) {
+
+  if(clicked) return;
+  clicked = true;
+
+  // disable all
+  let all = document.querySelectorAll(".img");
+  all.forEach(i => i.classList.add("disabled"));
+
+  alert("🎉 You got ₹10 Cashback!");
+
+  let links = (type === "saree") ? sareeLinks : curtainLinks;
+
+  let random = links[Math.floor(Math.random() * links.length)];
+
+  setTimeout(()=>{
+    window.location.href = random;
+  }, 1000);
+}
+
+</script>
+
+</body>
+</html>
